@@ -136,17 +136,24 @@
     "education": "Educación",
     "work": [
       {
-        "title": "Especialista en Información",
+        "title": "Especialista Informático",
         "place": "OEI El Salvador",
         "years": "Feb 2025 - Actualidad",
-        "description": []
+        "description": [
+          "Único responsable del área de informática de la oficina en El Salvador, tanto en la parte técnica como en la administrativa",
+          "Administración de la base de datos del sistema de primera infancia",
+          "Gestión de los procesos técnicos y administrativos del área"
+        ]
       },
       {
         "title": "Webmaster",
         "place": "AB POS SV",
         "years": "Oct 2024 - Feb 2025",
         "description": [
-          "Desarrollo de interfaces interactivas con HTML, CSS, JavaScript, React, Next.js y Tailwind CSS"
+          "Desarrollo de interfaces interactivas con HTML, CSS, JavaScript, React, Next.js y Tailwind CSS",
+          "Mantenimiento del sitio web oficial de la empresa",
+          "Optimización del rendimiento con carga diferida (lazy loading) y memorización de componentes",
+          "SEO: aplicación de buenas prácticas para mejorar la visibilidad y el posicionamiento en buscadores"
         ]
       },
       {

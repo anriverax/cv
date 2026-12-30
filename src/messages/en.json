@@ -136,17 +136,24 @@
     "education": "Education",
     "work": [
       {
-        "title": "Information Specialist",
+        "title": "IT Specialist",
         "place": "OEI El Salvador",
         "years": "Feb 2025 - Present",
-        "description": []
+        "description": [
+          "Sole person in charge of IT for the El Salvador office, covering both technical and administrative work",
+          "Administration of the database for the early childhood system",
+          "Management of the area's technical and administrative processes"
+        ]
       },
       {
         "title": "Webmaster",
         "place": "AB POS SV",
         "years": "Oct 2024 - Feb 2025",
         "description": [
-          "Development of interactive user interfaces with HTML, CSS, JavaScript, React, Next.js and Tailwind CSS"
+          "Development of interactive user interfaces with HTML, CSS, JavaScript, React, Next.js and Tailwind CSS",
+          "Maintenance of the company's official website",
+          "Performance optimization with lazy loading and component memoization",
+          "SEO: best practices to improve search visibility and ranking"
         ]
       },
       {
