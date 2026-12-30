@@ -6,6 +6,7 @@ const nextConfig = {
     includePaths: [path.join(__dirname, "src/styles")]
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     domains: ["wedding.innovacoresv.com"]
   }
 };

@@ -16,14 +16,29 @@
     "language": "Español"
   },
   "Hero": {
-    "title": "Custom web systems, from the database to the screen",
-    "text": "I'm Anibal Rivera, a freelance full stack developer in El Salvador. I build websites, admin systems and APIs for businesses, and you deal directly with me.",
+    "hello": "Hi! I'm Anibal",
+    "title": "Your business needs a system.",
+    "text": "Freelance full stack developer in El Salvador. I make websites, admin systems and APIs, and you always deal directly with me.",
     "cta": "Tell me about your project",
-    "whatsapp": "Message me on WhatsApp",
+    "whatsapp": "WhatsApp",
     "whatsappText": "Hi Anibal, I saw your website and I'd like to talk about a project.",
-    "ui": "Interface",
-    "api": "API",
-    "data": "Data"
+    "photo": "Anibal Rivera smiling",
+    "next": "See services",
+    "facts": [
+      {
+        "value": "2014",
+        "label": "the year I started in web development"
+      },
+      {
+        "value": "3 in 1",
+        "label": "interface, server and database"
+      },
+      {
+        "value": "1 to 1",
+        "label": "you talk to the person who codes it"
+      }
+    ],
+    "title2": "I build it."
   },
   "Projects": {
     "title": "Projects",
@@ -45,37 +60,76 @@
     }
   },
   "Services": {
-    "title": "What I can do for your business",
-    "items": [
-      {
+    "title": "Try what I can do for you",
+    "text": "Pick an option and play with the demo.",
+    "note": "Demo with sample data",
+    "items": {
+      "admin": {
         "title": "Admin systems",
-        "description": "Internal dashboards to manage your data, users and processes without relying on spreadsheets."
+        "description": "Your orders, customers and processes in one dashboard, without relying on spreadsheets."
       },
-      {
+      "site": {
         "title": "Websites",
-        "description": "Fast sites that adapt to phones and are ready for Google to find."
+        "description": "Fast, adapted to phones and ready for Google to find."
       },
-      {
+      "api": {
         "title": "APIs and integrations",
-        "description": "Services that connect your site, your app and your databases."
+        "description": "Your site, your app and your database, connected to each other."
       },
-      {
-        "title": "Improving existing systems",
-        "description": "I refactor and extend applications you already use, without starting from scratch."
+      "improve": {
+        "title": "System upgrades",
+        "description": "I renew and extend the application you already use, without starting from scratch."
       }
-    ],
-    "stack": "Technologies I work with",
-    "frontend": "Interface",
-    "backend": "Server",
-    "data": "Data",
-    "cloud": "Cloud and tools"
+    },
+    "admin": {
+      "greeting": "Today's orders",
+      "total": "Orders",
+      "pending": "To deliver",
+      "sales": "Sales",
+      "week": "Sales this week",
+      "days": "MTWTFSS",
+      "hint": "Tap an order to mark it as delivered",
+      "delivered": "Delivered",
+      "waiting": "Pending"
+    },
+    "site": {
+      "desktop": "Computer",
+      "mobile": "Phone",
+      "brand": "Café Izote",
+      "headline": "High-grown coffee, roasted this week",
+      "button": "Order now",
+      "products": ["Ground", "Whole bean", "Gift"]
+    },
+    "api": {
+      "send": "Send an order",
+      "again": "Send another order",
+      "steps": [
+        "A customer buys on your site",
+        "The API checks the order",
+        "It is saved in your database",
+        "You get notified"
+      ]
+    },
+    "improve": {
+      "before": "Before",
+      "after": "After",
+      "slider": "Compare before and after",
+      "customers": "Customers",
+      "search": "Search customer",
+      "active": "Active"
+    }
   },
   "About": {
     "title": "About me",
     "one": "I'm a systems engineer and have worked in web development since 2014. I've built systems for a university, a services company and a public institution, across the interface, the server and the database.",
     "two": "I'm self-taught by habit: if a project needs something I haven't mastered yet, I learn it. Away from code I play video games, watch series with my wife and practice martial arts.",
     "cv": "View my resume",
-    "photo": "Anibal Rivera holding a coffee cup"
+    "photo": "Anibal Rivera holding a coffee cup",
+    "frontend": "Interface",
+    "backend": "Server",
+    "data": "Data",
+    "cloud": "Cloud and tools",
+    "stack": "The tools I build with"
   },
   "Experience": {
     "title": "Experience",
@@ -139,8 +193,8 @@
     ]
   },
   "Contact": {
-    "title": "Tell me what you need",
-    "text": "Describe your project in a few lines. I'll reply straight to your email.",
+    "title": "Shall we build yours?",
+    "text": "Tell me what you need in a few lines. I'll reply straight to your email.",
     "direct": "Or message me directly",
     "fullName": "Name",
     "email": "Email",
@@ -153,7 +207,12 @@
       "required": "Fill in this field",
       "email": "Enter a valid email, like name@email.com",
       "tooLong": "The text is too long"
-    }
+    },
+    "steps": [
+      "You write to me with what you need",
+      "I ask questions and send you a proposal",
+      "I build in stages and you see the progress"
+    ]
   },
   "Cv": {
     "home": "Back to the site",

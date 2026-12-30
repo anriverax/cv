@@ -1,12 +1,14 @@
 import "./globals.scss";
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Caveat, Figtree, Outfit } from "next/font/google";
 import { notFound } from "next/navigation";
 import { AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
 import { Analytics } from "@vercel/analytics/react";
 import { getMessages, locales } from "@/lib/messages";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
+const display = Outfit({ subsets: ["latin"], variable: "--font-display" });
+const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
+const hand = Caveat({ subsets: ["latin"], weight: "700", preload: false, variable: "--font-hand" });
 
 interface Params {
   params: { locate: string };
@@ -47,7 +49,7 @@ export default async function RootLayout({ children, params }: Params & { childr
 
   return (
     <html lang={params.locate}>
-      <body className={archivo.variable}>
+      <body className={`${display.variable} ${body.variable} ${hand.variable}`}>
         <NextIntlClientProvider
           locale={params.locate}
           messages={messages as unknown as AbstractIntlMessages}

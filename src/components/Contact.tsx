@@ -50,16 +50,29 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="bg-night py-20 text-white lg:py-28">
-      <div className="band grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
+    <section
+      id="contact"
+      className="rounded-t-4xl bg-cobalt py-16 text-white sm:rounded-t-[4rem] lg:py-24"
+    >
+      <div className="band grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-20">
         <div>
           <h2 className="heading">{t("title")}</h2>
-          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-mist">{t("text")}</p>
+          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed">{t("text")}</p>
+          <ol className="mt-8 space-y-3">
+            {(t.raw("steps") as string[]).map((step, index) => (
+              <li key={step} className="flex items-center gap-4 text-lg font-medium">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-aqua font-display text-xl font-bold text-ink">
+                  {index + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
           <h3 className="mt-10 text-xl font-semibold">{t("direct")}</h3>
           <dl className="mt-3">
             {links.map(({ label, text, href }) => (
               <div key={label} className="flex min-h-[44px] flex-wrap items-center gap-x-4">
-                <dt className="w-24 text-mist">{label}</dt>
+                <dt className="w-24">{label}</dt>
                 <dd>
                   <a
                     href={href}
@@ -75,7 +88,11 @@ export function Contact() {
           </dl>
         </div>
 
-        <form onSubmit={form.handleSubmit} noValidate>
+        <form
+          onSubmit={form.handleSubmit}
+          noValidate
+          className="rounded-4xl bg-white p-6 text-ink shadow-lift sm:p-10"
+        >
           {fields.map(({ name, type, autoComplete }) => {
             const error = form.touched[name] ? form.errors[name] : undefined;
             const Control = type === "textarea" ? "textarea" : "input";
@@ -93,13 +110,13 @@ export function Contact() {
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? `${name}-error` : undefined}
                   className={cx(
-                    "block min-h-[48px] w-full rounded-md border bg-dusk px-4 py-3 text-base text-white focus:border-white",
-                    error ? "border-coral" : "border-[#6f83bd]"
+                    "block min-h-[48px] w-full rounded-2xl border-2 bg-sky px-4 py-3 text-base focus:border-cobalt",
+                    error ? "border-[#c22f2f]" : "border-[#7d93d6]"
                   )}
                   {...form.getFieldProps(name)}
                 />
                 {error && (
-                  <p id={`${name}-error`} className="mt-2 text-coral">
+                  <p id={`${name}-error`} className="mt-2 text-[#b32626]">
                     {t(`errors.${error}`)}
                   </p>
                 )}
@@ -119,11 +136,14 @@ export function Contact() {
           <button
             type="submit"
             disabled={form.isSubmitting}
-            className="btn w-full bg-coral text-night hover:bg-white disabled:opacity-70 sm:w-auto"
+            className="btn w-full bg-sun text-ink hover:bg-cobalt hover:text-white disabled:opacity-70"
           >
             {t(form.isSubmitting ? "sending" : "send")}
           </button>
-          <p role="status" className={cx("mt-4", { "text-coral": status === "error" })}>
+          <p
+            role="status"
+            className={cx("mt-4 font-medium empty:hidden", { "text-[#b32626]": status === "error" })}
+          >
             {status !== "idle" && t(status)}
           </p>
         </form>

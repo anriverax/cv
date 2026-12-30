@@ -26,3 +26,19 @@ export const technologies = {
   data: ["PostgreSQL", "Redis", "MongoDB", "SQL Server"],
   cloud: ["AWS", "Azure", "Docker", "Git"]
 };
+
+/** Logos en public/img/skills. */
+export const tools = [
+  { name: "React", logo: "react" },
+  { name: "Next.js", logo: "next" },
+  { name: "TypeScript", logo: "ts" },
+  { name: "Tailwind CSS", logo: "tailwind" },
+  { name: "Node.js", logo: "node" },
+  { name: "NestJS", logo: "nestjs" },
+  { name: "C# / .NET", logo: "c" },
+  { name: "Laravel", logo: "laravel" },
+  { name: "PostgreSQL", logo: "postgresql" },
+  { name: "MongoDB", logo: "mongodb" },
+  { name: "Redis", logo: "redis" },
+  { name: "Azure", logo: "azure" }
+];

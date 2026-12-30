@@ -5,7 +5,7 @@ import { Experience } from "@/components/Experience";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/hero/Hero";
 import { Projects } from "@/components/Projects";
-import { Services } from "@/components/Services";
+import { Services } from "@/components/services/Services";
 
 export const metadata: Metadata = {
   alternates: { languages: { en: "/", es: "/es" } }
@@ -17,8 +17,8 @@ export default function Home() {
       <Header />
       <main id="content">
         <Hero />
-        <Projects />
         <Services />
+        <Projects />
         <About />
         <Experience />
         <Contact />

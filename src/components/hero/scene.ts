@@ -1,30 +1,36 @@
 import {
-  BoxGeometry,
-  BufferGeometry,
+  CanvasTexture,
   Color,
-  Float32BufferAttribute,
   Group,
-  InstancedBufferAttribute,
-  InstancedBufferGeometry,
-  LineBasicNodeMaterial,
-  LineSegments,
-  Matrix4,
   Mesh,
   MeshBasicNodeMaterial,
-  PerspectiveCamera,
-  Plane,
-  Raycaster,
+  OrthographicCamera,
+  PlaneGeometry,
   Scene,
+  SphereGeometry,
+  SRGBColorSpace,
+  TextureLoader,
   Vector2,
-  Vector3,
   WebGPURenderer
 } from "three/webgpu";
-import { attribute, float, fract, mix, normalLocal, positionLocal, uniform, vec3 } from "three/tsl";
+import {
+  float,
+  mix,
+  normalView,
+  positionLocal,
+  smoothstep,
+  step,
+  texture,
+  uniform,
+  vec3
+} from "three/tsl";
+import { IconName, icons } from "@/data/icons";
+import { photoBox, ring } from "./layout";
 
 /*
- * Un "stack" literal: interfaz arriba, API en medio y datos abajo, con peticiones que
- * viajan entre capas. Toda la animacion ocurre en la GPU (TSL); la CPU solo actualiza
- * tres uniforms por cuadro.
+ * Esferas de vidrio que orbitan alrededor de la foto. La foto es HTML; aqui solo existe
+ * su silueta, invisible, que escribe profundidad para que las esferas pasen por detras.
+ * Una unidad de la escena equivale a un 1% del cuadro, con el origen en su centro.
  */
 
 export interface SceneHandle {
@@ -32,117 +38,83 @@ export interface SceneHandle {
 }
 
 interface Callbacks {
-  onLabel: (index: number, xPercent: number, yPercent: number) => void;
   onReady: () => void;
   onStop: () => void;
 }
 
-type Vec3 = [number, number, number];
-
-const LAYERS = [1.75, 0, -1.75];
-const HALF = 1.6;
-const COLORS = {
-  slab: "#1b2f69",
-  deep: "#2c4a9c",
-  blue: "#5b82ea",
-  pale: "#dbe5ff",
-  coral: "#ff7d4d"
+const TINTS = {
+  blue: { dark: "#1230a0", light: "#5b8dff", icon: "#ffffff" },
+  violet: { dark: "#4a2fd0", light: "#a597ff", icon: "#ffffff" },
+  aqua: { dark: "#0d9fb5", light: "#7df4f2", icon: "#0c1b4d" },
+  sun: { dark: "#f09a12", light: "#ffe07a", icon: "#0c1b4d" },
+  white: { dark: "#b9ccff", light: "#ffffff", icon: "#1b45d1" }
 };
 
-/** Aleatorio con semilla: la escena siempre coincide con la imagen fija. */
-function seeded(seed: number) {
-  let state = seed;
-  return () => {
-    state = (state * 16807) % 2147483647;
-    return state / 2147483647;
-  };
+interface Bubble {
+  icon?: IconName;
+  radius: number;
+  angle: number;
+  /** Multiplicador del radio de la orbita. */
+  reach: number;
+  lift: number;
+  tint: keyof typeof TINTS;
 }
 
-function buildBoxes() {
-  const position: number[] = [];
-  const size: number[] = [];
-  const color: number[] = [];
-  const stretch: number[] = [];
-  const random = seeded(11);
+const BUBBLES: Bubble[] = [
+  { icon: "code", radius: 7.6, angle: 2.5, reach: 1, lift: 0, tint: "blue" },
+  { icon: "chart", radius: 5.6, angle: 3.4, reach: 1, lift: 5, tint: "white" },
+  { icon: "cloud", radius: 5, angle: 4.2, reach: 0.98, lift: 8, tint: "violet" },
+  { icon: "database", radius: 6.2, angle: 5.3, reach: 0.96, lift: 7, tint: "aqua" },
+  { icon: "mail", radius: 5.2, angle: 6.1, reach: 1, lift: 2, tint: "sun" },
+  { icon: "phone", radius: 6.8, angle: 0.7, reach: 1, lift: -2, tint: "violet" },
+  { icon: "cart", radius: 5.4, angle: 1.6, reach: 0.95, lift: -5, tint: "white" },
+  { radius: 1.7, angle: 2.95, reach: 1.06, lift: -9, tint: "aqua" },
+  { radius: 2.2, angle: 3.7, reach: 1.02, lift: 14, tint: "blue" },
+  { radius: 1.4, angle: 4.7, reach: 1, lift: 16, tint: "sun" },
+  { radius: 1.9, angle: 5.85, reach: 1.05, lift: 12, tint: "white" },
+  { radius: 1.6, angle: 0.1, reach: 1.06, lift: -10, tint: "aqua" },
+  { radius: 2, angle: 1.05, reach: 1.04, lift: -8, tint: "blue" }
+];
 
-  const add = (at: Vec3, dimensions: Vec3, hex: string, stretches = 0) => {
-    position.push(...at);
-    size.push(...dimensions);
-    color.push(...new Color(hex).toArray());
-    stretch.push(stretches);
-  };
+const ORBIT = { x: 41, y: 14, tilt: -0.2, centerY: 50 - ring.y - 6, depth: 30, speed: 0.13 };
 
-  const [ui, api, data] = LAYERS;
-  LAYERS.forEach((y) => add([0, y - 0.05, 0], [HALF * 2 + 0.3, 0.05, HALF * 2 + 0.3], COLORS.slab, -1));
-
-  // Interfaz: una ventana con barra, menu lateral, grafico y tarjetas.
-  add([0, ui, -1.4], [3.1, 0.09, 0.3], COLORS.pale);
-  add([-1.25, ui, 0.2], [0.6, 0.07, 2.7], COLORS.deep);
-  add([0.35, ui, -0.45], [2.4, 0.07, 1.3], COLORS.blue);
-  add([-0.45, ui, 0.95], [0.8, 0.12, 1.2], COLORS.pale);
-  add([0.45, ui, 0.95], [0.8, 0.18, 1.2], COLORS.coral);
-  add([1.28, ui, 0.95], [0.6, 0.12, 1.2], COLORS.pale);
-
-  // API: nodos de una red.
-  for (let x = 0; x < 7; x += 1) {
-    for (let z = 0; z < 7; z += 1) {
-      const big = random() > 0.8;
-      const side = big ? 0.24 : 0.11;
-      add([(x - 3) * 0.5, api, (z - 3) * 0.5], [side, side, side], big ? COLORS.pale : COLORS.blue);
-    }
+function iconTexture(name: IconName, color: string) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 192;
+  canvas.height = 192;
+  const context = canvas.getContext("2d");
+  if (context) {
+    context.scale(8, 8);
+    context.strokeStyle = color;
+    context.lineWidth = 2.1;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.stroke(new Path2D(icons[name]));
   }
-
-  // Datos: bloques cuya altura cambia.
-  for (let x = 0; x < 8; x += 1) {
-    for (let z = 0; z < 8; z += 1) {
-      const pick = random();
-      const hex = pick > 0.95 ? COLORS.coral : pick > 0.65 ? COLORS.blue : COLORS.deep;
-      add([(x - 3.5) * 0.42, data, (z - 3.5) * 0.42], [0.32, 0.12 + random() * 0.5, 0.32], hex, 1);
-    }
-  }
-
-  return { position, size, color, stretch };
+  const result = new CanvasTexture(canvas);
+  result.colorSpace = SRGBColorSpace;
+  result.generateMipmaps = true;
+  return result;
 }
 
-function buildLinks() {
-  const random = seeded(29);
-  const points: number[] = [];
-  const at = (index: number) => (index - 3) * 0.5;
-
-  for (let x = 0; x < 7; x += 1) {
-    for (let z = 0; z < 7; z += 1) {
-      if (x < 6 && random() > 0.3) points.push(at(x), 0.05, at(z), at(x + 1), 0.05, at(z));
-      if (z < 6 && random() > 0.3) points.push(at(x), 0.05, at(z), at(x), 0.05, at(z + 1));
-    }
-  }
-
-  const columns: [number, number][] = [
-    [0, 0],
-    [6, 0],
-    [0, 6],
-    [6, 6],
-    [3, 6],
-    [6, 3],
-    [3, 1],
-    [1, 4],
-    [5, 5]
-  ].map(([x, z]) => [at(x), at(z)]);
-  columns.forEach(([x, z]) => points.push(x, LAYERS[2], z, x, LAYERS[0] - 0.05, z));
-
-  return { points, columns };
-}
-
-function instancedBox(attributes: Record<string, [number[], number]>, count: number) {
-  const box = new BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
-  const geometry = new InstancedBufferGeometry();
-  geometry.index = box.index;
-  geometry.setAttribute("position", box.getAttribute("position"));
-  geometry.setAttribute("normal", box.getAttribute("normal"));
-  Object.entries(attributes).forEach(([name, [values, itemSize]]) =>
-    geometry.setAttribute(name, new InstancedBufferAttribute(new Float32Array(values), itemSize))
+/** Vidrio sin luces ni reflejos calculados: degradado, borde de Fresnel y dos brillos. */
+function glass(tint: (typeof TINTS)["blue"]) {
+  const material = new MeshBasicNodeMaterial();
+  const facing = normalView.z.clamp(0, 1);
+  const rim = facing.oneMinus().pow(2.4);
+  const key = normalView.dot(vec3(-0.42, 0.68, 0.6).normalize());
+  const bounce = normalView.dot(vec3(0.5, -0.75, 0.43).normalize());
+  const body = mix(
+    uniform(new Color(tint.dark)),
+    uniform(new Color(tint.light)),
+    normalView.y.mul(0.5).add(normalView.x.mul(-0.22)).add(0.5).clamp(0, 1)
   );
-  geometry.instanceCount = count;
-  return geometry;
+
+  material.colorNode = body
+    .add(uniform(new Color("#3fe3ea")).mul(rim.mul(0.45)))
+    .add(vec3(1).mul(smoothstep(0.9, 0.99, key).mul(0.75)))
+    .add(uniform(new Color(tint.light)).mul(smoothstep(0.72, 1, bounce).mul(0.35)));
+  return material;
 }
 
 export async function createScene(host: HTMLElement, callbacks: Callbacks): Promise<SceneHandle> {
@@ -153,175 +125,119 @@ export async function createScene(host: HTMLElement, callbacks: Callbacks): Prom
     lost = true;
     callbacks.onStop();
   };
-  await renderer.init();
+  const [photo] = await Promise.all([
+    new TextureLoader().loadAsync("/img/anibal.webp"),
+    renderer.init()
+  ]);
   renderer.setClearColor(0x000000, 0);
   host.appendChild(renderer.domElement);
 
-  const time = uniform(0);
-  const cursor = uniform(new Vector2(0, 0));
-  const active = uniform(0);
-
-  // Onda lenta mas una elevacion alrededor del cursor.
-  const wave = (x: ReturnType<typeof float>, z: ReturnType<typeof float>) =>
-    x
-      .mul(1.4)
-      .add(time.mul(0.9))
-      .sin()
-      .mul(z.mul(1.2).add(time.mul(0.7)).cos());
-  const lift = (x: ReturnType<typeof float>, z: ReturnType<typeof float>) => {
-    const dx = x.sub(cursor.x);
-    const dz = z.sub(cursor.y);
-    return dx.mul(dx).add(dz.mul(dz)).mul(-2.2).exp().mul(active);
-  };
-
-  // Sombreado plano por cara: no hace falta ninguna luz.
-  const faceShade = normalLocal.y
-    .max(0)
-    .add(normalLocal.x.abs().mul(0.62))
-    .add(normalLocal.z.abs().mul(0.4));
-
-  const boxes = buildBoxes();
-  const boxGeometry = instancedBox(
-    {
-      iPosition: [boxes.position, 3],
-      iSize: [boxes.size, 3],
-      iColor: [boxes.color, 3],
-      iStretch: [boxes.stretch, 1]
-    },
-    boxes.stretch.length
-  );
-  const iPosition = attribute("iPosition", "vec3");
-  const iSize = attribute("iSize", "vec3");
-  const iStretch = attribute("iStretch", "float");
-  const boxWave = wave(iPosition.x, iPosition.z);
-  const boxLift = lift(iPosition.x, iPosition.z);
-  const stretches = iStretch.max(0); // los datos crecen
-  const floats = iStretch.abs().oneMinus(); // interfaz y nodos se elevan; las bases no se mueven
-  const boxMaterial = new MeshBasicNodeMaterial();
-  const height = iSize.y.mul(stretches.mul(boxWave.mul(0.35).add(boxLift.mul(1.4))).add(1));
-  boxMaterial.positionNode = vec3(
-    positionLocal.x.mul(iSize.x).add(iPosition.x),
-    positionLocal.y
-      .mul(height)
-      .add(iPosition.y)
-      .add(floats.mul(boxWave.mul(0.035).add(0.05).add(boxLift.mul(0.3)))),
-    positionLocal.z.mul(iSize.z).add(iPosition.z)
-  );
-  boxMaterial.colorNode = attribute("iColor", "vec3").mul(faceShade);
-  const boxMesh = new Mesh(boxGeometry, boxMaterial);
-
-  const links = buildLinks();
-  const linkGeometry = new BufferGeometry();
-  linkGeometry.setAttribute("position", new Float32BufferAttribute(links.points, 3));
-  const linkMaterial = new LineBasicNodeMaterial({
-    color: COLORS.blue,
-    transparent: true,
-    opacity: 0.55
-  });
-  const linkMesh = new LineSegments(linkGeometry, linkMaterial);
-
-  // Peticiones: suben y bajan por las columnas.
-  const pulses = { column: [] as number[], phase: [] as number[], direction: [] as number[] };
-  const random = seeded(5);
-  links.columns.forEach(([x, z], index) => {
-    for (let copy = 0; copy < 2; copy += 1) {
-      pulses.column.push(x, z);
-      pulses.phase.push(random());
-      pulses.direction.push(index % 2);
-    }
-  });
-  const pulseGeometry = instancedBox(
-    { iColumn: [pulses.column, 2], iPhase: [pulses.phase, 1], iDirection: [pulses.direction, 1] },
-    pulses.phase.length
-  );
-  const iColumn = attribute("iColumn", "vec2");
-  const progress = fract(time.mul(0.14).add(attribute("iPhase", "float")));
-  const travel = mix(progress, progress.oneMinus(), attribute("iDirection", "float"));
-  const pulseMaterial = new MeshBasicNodeMaterial();
-  pulseMaterial.positionNode = vec3(
-    positionLocal.x.mul(0.07).add(iColumn.x),
-    positionLocal.y.mul(0.2).add(mix(float(LAYERS[2]), float(LAYERS[0] - 0.25), travel)),
-    positionLocal.z.mul(0.07).add(iColumn.y)
-  );
-  pulseMaterial.colorNode = uniform(new Color(COLORS.coral)).mul(faceShade.mul(0.5).add(0.5));
-  const pulseMesh = new Mesh(pulseGeometry, pulseMaterial);
-
-  const group = new Group();
-  group.position.x = -0.55; // deja sitio a las etiquetas
-  [boxMesh, linkMesh, pulseMesh].forEach((mesh) => {
-    mesh.frustumCulled = false;
-    group.add(mesh);
-  });
   const scene = new Scene();
-  scene.add(group);
+  const camera = new OrthographicCamera(-50, 50, 50, -50, 0.1, 200);
+  camera.position.z = 100;
 
-  const camera = new PerspectiveCamera(24, 1, 1, 40);
-  camera.position.set(0, 8.2, 13.5);
-  camera.lookAt(0, 0, 0);
-  camera.updateMatrixWorld();
+  const disposables: { dispose: () => void }[] = [photo];
+
+  // Silueta de la foto: solo profundidad, recortada por el anillo igual que en el HTML.
+  const silhouette = new MeshBasicNodeMaterial();
+  silhouette.colorWrite = false;
+  silhouette.alphaTest = 0.5;
+  const centerX = photoBox.x + photoBox.width / 2 - 50;
+  const centerY = 50 - (photoBox.y + photoBox.height / 2);
+  const x = positionLocal.x.add(centerX - (ring.x - 50));
+  const y = positionLocal.y.add(centerY - (50 - ring.y));
+  const insideRing = step(x.mul(x).add(y.mul(y)), float((ring.radius - 1) ** 2));
+  silhouette.opacityNode = texture(photo).a.mul(insideRing.max(step(0, y)));
+  const silhouetteGeometry = new PlaneGeometry(photoBox.width, photoBox.height);
+  const silhouetteMesh = new Mesh(silhouetteGeometry, silhouette);
+  silhouetteMesh.position.set(centerX, centerY, 0);
+  silhouetteMesh.renderOrder = -1;
+  scene.add(silhouetteMesh);
+  disposables.push(silhouetteGeometry, silhouette);
+
+  const sphere = new SphereGeometry(1, 48, 32);
+  const decal = new PlaneGeometry(1.12, 1.12);
+  disposables.push(sphere, decal);
+
+  const bubbles = BUBBLES.map((data) => {
+    const tint = TINTS[data.tint];
+    const group = new Group();
+    const material = glass(tint);
+    group.add(new Mesh(sphere, material));
+    disposables.push(material);
+
+    if (data.icon) {
+      const map = iconTexture(data.icon, tint.icon);
+      const iconMaterial = new MeshBasicNodeMaterial({ map, transparent: true, depthWrite: false });
+      const icon = new Mesh(decal, iconMaterial);
+      icon.position.z = 1.02;
+      group.add(icon);
+      disposables.push(map, iconMaterial);
+    }
+    scene.add(group);
+    return { data, group, push: new Vector2() };
+  });
 
   const resize = () => {
     const side = host.clientWidth;
     if (!side) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(side, side);
   };
   resize();
 
-  // Cursor
-  const raycaster = new Raycaster();
-  const ground = new Plane(new Vector3(0, 1, 0), 0);
-  const inverse = new Matrix4();
-  const hit = new Vector3();
-  const pointer = new Vector2();
-  const target = new Vector2();
-  let hovering = 0;
-  let tilt = 0;
-
+  const cursor = new Vector2(999, 999);
   const onPointerMove = (event: PointerEvent) => {
     const rect = host.getBoundingClientRect();
-    pointer.set(
-      ((event.clientX - rect.left) / rect.width) * 2 - 1,
-      1 - ((event.clientY - rect.top) / rect.height) * 2
+    cursor.set(
+      ((event.clientX - rect.left) / rect.width) * 100 - 50,
+      50 - ((event.clientY - rect.top) / rect.height) * 100
     );
-    tilt = (event.clientX / window.innerWidth - 0.5) * 0.3;
-    hovering = Math.abs(pointer.x) < 1 && Math.abs(pointer.y) < 1 ? 1 : 0;
-    if (!hovering) return;
-    raycaster.setFromCamera(pointer, camera);
-    raycaster.ray.applyMatrix4(inverse.copy(group.matrixWorld).invert());
-    if (raycaster.ray.intersectPlane(ground, hit)) target.set(hit.x, hit.z);
   };
 
-  // Bucle
-  const anchor = new Vector3();
+  let time = 0;
   let previous = 0;
   let frames = 0;
   let measured = 0;
-  let disposed = false;
-  let running = false;
+  const away = new Vector2();
 
-  const updateLabels = () =>
-    LAYERS.forEach((y, index) => {
-      anchor
-        .set(HALF + 0.15, y, HALF + 0.15)
-        .applyMatrix4(group.matrixWorld)
-        .project(camera);
-      callbacks.onLabel(index, (anchor.x + 1) * 50, (1 - anchor.y) * 50);
+  const place = (delta: number) => {
+    const ease = 1 - Math.exp(-delta * 5);
+    const cos = Math.cos(ORBIT.tilt);
+    const sin = Math.sin(ORBIT.tilt);
+
+    bubbles.forEach(({ data, group, push }, index) => {
+      const angle = data.angle + time * ORBIT.speed;
+      // Angulo 0 a la derecha; seno positivo = delante de la foto y mas abajo.
+      const front = Math.sin(angle);
+      const px = Math.cos(angle) * ORBIT.x * data.reach;
+      const py = -front * ORBIT.y * data.reach + data.lift + Math.sin(time * 0.9 + index * 1.7) * 1.1;
+      const baseX = px * cos - py * sin;
+      const baseY = px * sin + py * cos + ORBIT.centerY;
+
+      // Las esferas se apartan del cursor.
+      away.set(baseX, baseY).sub(cursor);
+      const distance = away.length() || 1;
+      const force = Math.max(0, 1 - distance / 24) * 8;
+      push.lerp(away.multiplyScalar(force / distance), ease);
+
+      const scale = data.radius * (1 + front * 0.14);
+      const limit = 49.5 - scale;
+      group.position.set(
+        Math.max(-limit, Math.min(limit, baseX + push.x)),
+        Math.max(-limit, Math.min(limit, baseY + push.y)),
+        front * ORBIT.depth - (data.icon ? 0 : 12)
+      );
+      group.scale.setScalar(scale);
     });
+  };
 
   const frame = (now: number) => {
     const elapsed = previous ? now - previous : 16;
     const delta = Math.min(elapsed, 100) / 1000;
     previous = now;
-
-    time.value += delta;
-    const ease = 1 - Math.exp(-delta * 5);
-    cursor.value.lerp(target, ease);
-    active.value += (hovering - active.value) * ease;
-    const angle = Math.PI / 4 + Math.sin(time.value * 0.25) * 0.08 + tilt;
-    group.rotation.y = frames ? group.rotation.y + (angle - group.rotation.y) * ease : Math.PI / 4;
-    group.updateMatrixWorld();
-    updateLabels();
+    time += delta;
+    place(delta);
     void renderer.render(scene, camera);
 
     frames += 1;
@@ -332,6 +248,8 @@ export async function createScene(host: HTMLElement, callbacks: Callbacks): Prom
   };
 
   let onScreen = true;
+  let running = false;
+  let disposed = false;
   const updateLoop = () => {
     const shouldRun = onScreen && !document.hidden && !disposed;
     if (shouldRun === running) return;
@@ -354,8 +272,7 @@ export async function createScene(host: HTMLElement, callbacks: Callbacks): Prom
     resizing.disconnect();
     window.removeEventListener("pointermove", onPointerMove);
     document.removeEventListener("visibilitychange", updateLoop);
-    [boxGeometry, linkGeometry, pulseGeometry].forEach((geometry) => geometry.dispose());
-    [boxMaterial, linkMaterial, pulseMaterial].forEach((material) => material.dispose());
+    disposables.forEach((item) => item.dispose());
     void renderer.dispose();
     renderer.domElement.remove();
   };

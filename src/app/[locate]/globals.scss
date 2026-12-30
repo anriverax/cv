@@ -5,25 +5,26 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 5rem;
-  background: theme("colors.night");
+  scroll-padding-top: 6rem;
+  background: #fff;
 }
 
 body {
   margin: 0;
   overflow-x: clip;
   font-family: theme("fontFamily.sans");
-  color: theme("colors.night");
+  color: theme("colors.ink");
 }
 
 h1,
-h2 {
-  font-stretch: 118%;
+h2,
+h3 {
+  font-family: theme("fontFamily.display");
   text-wrap: balance;
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 3px solid theme("colors.sun");
   outline-offset: 3px;
 }
 
@@ -33,26 +34,40 @@ h2 {
   }
 
   .heading {
-    @apply text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl;
+    @apply text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl;
   }
 
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center rounded-full px-6 font-semibold transition-colors duration-200;
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-7 font-display text-lg font-semibold transition duration-200 hover:-translate-y-0.5;
   }
 
   .link {
-    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
+    @apply underline decoration-2 underline-offset-4 transition-colors;
+  }
+
+  .glass {
+    @apply rounded-2xl border border-white/20 bg-white/10;
   }
 }
 
-/* Mientras carga la escena, o cuando no se carga, la imagen fija flota suavemente. */
-.stack-poster {
-  animation: float 7s ease-in-out infinite alternate;
+.float {
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.demo {
+  animation: demo 0.35s ease-out;
 }
 
 @keyframes float {
   to {
     transform: translateY(-10px);
+  }
+}
+
+@keyframes demo {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
 
@@ -75,9 +90,5 @@ h2 {
   @page {
     size: letter;
     margin: 14mm;
-  }
-
-  html {
-    background: #fff;
   }
 }

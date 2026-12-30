@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Project, projects } from "@/data/projects";
 
-const ink = { back: "#1b2f69", deep: "#2c4a9c", blue: "#5b82ea", pale: "#dbe5ff", coral: "#ff7d4d" };
+const ink = { deep: "#1230a0", blue: "#8fb0ff", pale: "#ffffff", coral: "#ffc533", soft: "#e6efff" };
 const range = (length: number) => Array.from({ length }, (_, index) => index);
 
 const sketches: Record<Project["id"], React.ReactElement> = {
@@ -32,7 +32,7 @@ const sketches: Record<Project["id"], React.ReactElement> = {
           width="32"
           height="28"
           rx="5"
-          fill={day === 17 ? ink.coral : [3, 8, 12, 22].includes(day) ? ink.blue : "#fff"}
+          fill={day === 17 ? ink.coral : [3, 8, 12, 22].includes(day) ? ink.blue : ink.soft}
         />
       ))}
     </>
@@ -44,7 +44,7 @@ const sketches: Record<Project["id"], React.ReactElement> = {
       {[230, 180, 34, 140, 205].map((width, row) => (
         <g key={width}>
           <rect x="64" y={90 + row * 29} width="22" height="18" rx="4" fill={ink.deep} />
-          <rect x="98" y={90 + row * 29} width="238" height="18" rx="4" fill="#fff" />
+          <rect x="98" y={90 + row * 29} width="238" height="18" rx="4" fill={ink.soft} />
           <rect
             x="98"
             y={90 + row * 29}
@@ -59,11 +59,17 @@ const sketches: Record<Project["id"], React.ReactElement> = {
   )
 };
 
+const backdrops: Record<Project["id"], string> = {
+  wedding: "#1b45d1",
+  exampleBooking: "#7d6bff",
+  exampleInventory: "#17b3c4"
+};
+
 /** Boceto para proyectos sin imagen (o si la imagen remota no carga). */
 function Sketch({ id }: { id: Project["id"] }) {
   return (
     <svg viewBox="0 0 400 250" className="h-full w-full" aria-hidden="true">
-      <rect width="400" height="250" fill={ink.back} />
+      <rect width="400" height="250" fill={backdrops[id]} />
       <rect x="40" y="32" width="320" height="230" rx="10" fill={ink.pale} />
       {sketches[id]}
     </svg>
@@ -77,11 +83,13 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
 
   return (
     <article
-      className={cx({
-        "md:col-span-2 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-10": featured
+      className={cx("overflow-hidden rounded-4xl", {
+        "bg-sky md:col-span-2 md:grid md:grid-cols-[1.35fr_1fr] md:items-center": featured,
+        "bg-lilac": project.id === "exampleBooking",
+        "bg-foam": project.id === "exampleInventory"
       })}
     >
-      <div className="relative aspect-[8/5] overflow-hidden rounded-lg bg-dusk">
+      <div className="relative m-3 aspect-[8/5] overflow-hidden rounded-3xl">
         {project.image && !failed ? (
           <Image
             src={project.image}
@@ -95,14 +103,16 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
           <Sketch id={project.id} />
         )}
       </div>
-      <div className="pt-5">
+      <div className={cx("px-6 pb-8 pt-3", { "md:px-10 md:py-8": featured })}>
         {project.isExample && (
-          <p className="mb-2 inline-block rounded-full border border-mist px-3 py-0.5 text-sm text-mist">
+          <p className="mb-3 inline-block rounded-full bg-white px-4 py-1 text-sm font-semibold">
             {t("example")}
           </p>
         )}
-        <h3 className="text-2xl font-semibold leading-snug">{title}</h3>
-        <p className="mt-2 max-w-[38rem] leading-relaxed text-mist">
+        <h3 className={cx("font-bold leading-tight", featured ? "text-3xl sm:text-4xl" : "text-2xl")}>
+          {title}
+        </h3>
+        <p className="mt-3 max-w-[38rem] text-lg leading-relaxed">
           {t(`items.${project.id}.description`)}
         </p>
         {project.url && (
@@ -110,7 +120,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
             href={project.url}
             target="_blank"
             rel="noreferrer"
-            className="link mt-3 inline-flex min-h-[44px] items-center font-semibold"
+            className="btn mt-6 bg-cobalt text-white hover:bg-deep"
           >
             {t("visit")}
             <span className="sr-only">: {title}</span>
@@ -125,10 +135,10 @@ export function Projects() {
   const t = useTranslations("Projects");
 
   return (
-    <section id="projects" className="bg-night py-20 text-white lg:py-28">
+    <section id="projects" className="pb-20 lg:pb-28">
       <div className="band">
-        <h2 className="heading">{t("title")}</h2>
-        <div className="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
+        <h2 className="heading text-center">{t("title")}</h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} featured={index === 0} />
           ))}

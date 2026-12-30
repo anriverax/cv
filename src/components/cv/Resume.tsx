@@ -5,18 +5,18 @@ import { useLocale, useTranslations } from "next-intl";
 import { profile, technologies } from "@/data/profile";
 import type { Job, Study } from "@/types/content";
 
-const heading = "mb-3 border-b border-mist pb-1 text-lg font-semibold print:mb-2 print:text-base";
+const heading = "mb-3 border-b border-cobalt/30 pb-1 text-lg font-semibold print:mb-2 print:text-base";
 
 export function Resume() {
   const t = useTranslations("Cv");
   const experience = useTranslations("Experience");
-  const services = useTranslations("Services");
+  const about = useTranslations("About");
   const locale = useLocale();
   const jobs = experience.raw("work") as Job[];
   const studies = experience.raw("studies") as Study[];
 
   return (
-    <div className="min-h-screen bg-ice sm:py-10 print:min-h-0 print:bg-white print:py-0">
+    <div className="min-h-screen bg-sky sm:py-10 print:min-h-0 print:bg-white print:py-0">
       <div className="mx-auto flex max-w-[216mm] flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-0 print:hidden">
         <a href={`/${locale}`} className="link inline-flex min-h-[44px] items-center font-semibold">
           {t("home")}
@@ -25,7 +25,7 @@ export function Resume() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="btn bg-night text-white hover:bg-dusk"
+          className="btn bg-cobalt text-white hover:bg-deep"
         >
           {t("print")}
         </button>
@@ -55,7 +55,7 @@ export function Resume() {
             width={96}
             height={96}
             priority
-            className="hidden h-24 w-24 shrink-0 rounded-full bg-ice object-cover sm:block print:block"
+            className="hidden h-24 w-24 shrink-0 rounded-full bg-sky object-cover sm:block print:block"
           />
         </header>
 
@@ -89,7 +89,7 @@ export function Resume() {
           <dl className="space-y-1">
             {(Object.keys(technologies) as (keyof typeof technologies)[]).map((group) => (
               <div key={group}>
-                <dt className="inline font-semibold">{services(group)}: </dt>
+                <dt className="inline font-semibold">{about(group)}: </dt>
                 <dd className="inline">{technologies[group].join(", ")}</dd>
               </div>
             ))}

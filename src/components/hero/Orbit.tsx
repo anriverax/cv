@@ -4,17 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import cx from "classnames";
 import Image from "next/image";
 import type { SceneHandle } from "./scene";
-
-interface Props {
-  labels: [string, string, string];
-}
-
-/** Posicion inicial de cada etiqueta (en %), igual a la de la imagen fija. */
-const initialLabels = [
-  [80.4, 26.4],
-  [78.7, 50],
-  [77.1, 71]
-];
+import { photoBox, ring } from "./layout";
 
 /** La escena solo se descarga donde aporta: pantalla grande, raton y equipo con recursos. */
 function canRun3D(): boolean {
@@ -29,9 +19,10 @@ function canRun3D(): boolean {
   );
 }
 
-export function Stack3D({ labels }: Props) {
+const percent = (value: number) => `${value}%`;
+
+export function Orbit({ alt }: { alt: string }) {
   const host = useRef<HTMLDivElement>(null);
-  const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [live, setLive] = useState(false);
 
   useEffect(() => {
@@ -45,13 +36,6 @@ export function Stack3D({ labels }: Props) {
         const { createScene } = await import("./scene");
         if (cancelled || !host.current) return;
         const created = await createScene(host.current, {
-          onLabel: (index, x, y) => {
-            const label = labelRefs.current[index];
-            if (label) {
-              label.style.left = `${x}%`;
-              label.style.top = `${y}%`;
-            }
-          },
           onReady: () => setLive(true),
           onStop: () => {
             setLive(false);
@@ -83,18 +67,63 @@ export function Stack3D({ labels }: Props) {
     };
   }, []);
 
+  const clipTop = 2;
+  const clipHeight = ring.y + ring.radius - clipTop;
+
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[440px] lg:max-w-[min(680px,calc(100svh-5rem))]">
+    <div
+      className={cx(
+        "relative mx-auto aspect-square w-full max-w-[460px] lg:max-w-[min(640px,calc(100svh-9rem))]",
+        {
+          float: !live
+        }
+      )}
+    >
+      <div
+        className="absolute rounded-full border-[6px] border-aqua bg-[linear-gradient(160deg,#7d6bff_0%,#2a5cf0_45%,#1230a0_100%)] shadow-[0_0_50px_rgb(63_227_234/0.65),inset_0_0_40px_rgb(63_227_234/0.45)]"
+        style={{
+          left: percent(ring.x - ring.radius),
+          top: percent(ring.y - ring.radius),
+          width: percent(ring.radius * 2),
+          height: percent(ring.radius * 2)
+        }}
+      />
+      {/* El recorte sigue el anillo por abajo y deja salir la cabeza por arriba. */}
+      <div
+        className="absolute overflow-hidden"
+        style={{
+          left: percent(ring.x - ring.radius + 1),
+          width: percent(ring.radius * 2 - 2),
+          top: percent(clipTop),
+          height: percent(clipHeight - 1),
+          borderRadius: `0 0 50% 50% / 0 0 ${((ring.radius - 1) / (clipHeight - 1)) * 100}% ${
+            ((ring.radius - 1) / (clipHeight - 1)) * 100
+          }%`
+        }}
+      >
+        <Image
+          src="/img/anibal.webp"
+          alt={alt}
+          width={880}
+          height={824}
+          priority
+          sizes="(min-width: 1024px) 560px, 320px"
+          className="absolute max-w-none"
+          style={{
+            left: percent(((photoBox.x - (ring.x - ring.radius + 1)) / (ring.radius * 2 - 2)) * 100),
+            top: percent(((photoBox.y - clipTop) / (clipHeight - 1)) * 100),
+            width: percent((photoBox.width / (ring.radius * 2 - 2)) * 100),
+            height: "auto"
+          }}
+        />
+      </div>
       <Image
-        src="/img/hero-stack.webp"
+        src="/img/orbit.webp"
         alt=""
         fill
         priority
-        sizes="(min-width: 1024px) 50vw, 440px"
-        className={cx(
-          "transition-opacity duration-500",
-          live ? "opacity-0" : "stack-poster opacity-100"
-        )}
+        sizes="(min-width: 1024px) 640px, 360px"
+        className={cx("transition-opacity duration-500", live ? "opacity-0" : "opacity-100")}
       />
       <div
         ref={host}
@@ -104,19 +133,6 @@ export function Stack3D({ labels }: Props) {
           live ? "opacity-100" : "opacity-0"
         )}
       />
-      {labels.map((label, index) => (
-        <span
-          key={label}
-          ref={(element) => {
-            labelRefs.current[index] = element;
-          }}
-          aria-hidden="true"
-          className="pointer-events-none absolute -translate-y-1/2 pl-3 text-sm font-semibold sm:text-base"
-          style={{ left: `${initialLabels[index][0]}%`, top: `${initialLabels[index][1]}%` }}
-        >
-          {label}
-        </span>
-      ))}
     </div>
   );
 }

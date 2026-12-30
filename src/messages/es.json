@@ -16,14 +16,29 @@
     "language": "English"
   },
   "Hero": {
-    "title": "Sistemas web a medida, de la base de datos a la pantalla",
-    "text": "Soy Anibal Rivera, desarrollador full stack freelance en El Salvador. Construyo sitios, sistemas administrativos y APIs para negocios, y tratas directamente conmigo.",
+    "hello": "¡Hola! Soy Anibal",
+    "title": "Tu negocio necesita un sistema.",
+    "text": "Desarrollador full stack freelance en El Salvador. Hago sitios web, sistemas administrativos y APIs, y siempre tratas directamente conmigo.",
     "cta": "Cuéntame tu proyecto",
-    "whatsapp": "Escríbeme por WhatsApp",
+    "whatsapp": "WhatsApp",
     "whatsappText": "Hola Anibal, vi tu sitio y quiero hablar de un proyecto.",
-    "ui": "Interfaz",
-    "api": "API",
-    "data": "Datos"
+    "photo": "Anibal Rivera sonriendo",
+    "next": "Ver servicios",
+    "facts": [
+      {
+        "value": "2014",
+        "label": "año en que empecé en desarrollo web"
+      },
+      {
+        "value": "3 en 1",
+        "label": "interfaz, servidor y base de datos"
+      },
+      {
+        "value": "1 a 1",
+        "label": "hablas con quien lo programa"
+      }
+    ],
+    "title2": "Yo lo construyo."
   },
   "Projects": {
     "title": "Proyectos",
@@ -45,37 +60,76 @@
     }
   },
   "Services": {
-    "title": "Lo que puedo hacer por tu negocio",
-    "items": [
-      {
+    "title": "Prueba lo que puedo hacer por ti",
+    "text": "Elige una opción y toca la demostración.",
+    "note": "Demostración con datos de ejemplo",
+    "items": {
+      "admin": {
         "title": "Sistemas administrativos",
-        "description": "Paneles internos para manejar tus datos, usuarios y procesos sin depender de hojas de cálculo."
+        "description": "Tus pedidos, clientes y procesos en un solo panel, sin depender de hojas de cálculo."
       },
-      {
+      "site": {
         "title": "Sitios web",
-        "description": "Sitios rápidos, adaptados a móviles y preparados para que Google los encuentre."
+        "description": "Rápidos, adaptados a móviles y preparados para que Google los encuentre."
       },
-      {
+      "api": {
         "title": "APIs e integraciones",
-        "description": "Servicios que conectan tu sitio, tu aplicación y tus bases de datos."
+        "description": "Tu sitio, tu aplicación y tu base de datos, conectados entre sí."
       },
-      {
-        "title": "Mejora de sistemas existentes",
-        "description": "Refactorizo y amplío aplicaciones que ya usas, sin empezar de cero."
+      "improve": {
+        "title": "Mejora de sistemas",
+        "description": "Renuevo y amplío la aplicación que ya usas, sin empezar de cero."
       }
-    ],
-    "stack": "Tecnologías con las que trabajo",
-    "frontend": "Interfaz",
-    "backend": "Servidor",
-    "data": "Datos",
-    "cloud": "Nube y herramientas"
+    },
+    "admin": {
+      "greeting": "Pedidos de hoy",
+      "total": "Pedidos",
+      "pending": "Por entregar",
+      "sales": "Ventas",
+      "week": "Ventas de la semana",
+      "days": "LMXJVSD",
+      "hint": "Toca un pedido para marcarlo como entregado",
+      "delivered": "Entregado",
+      "waiting": "Pendiente"
+    },
+    "site": {
+      "desktop": "Computadora",
+      "mobile": "Teléfono",
+      "brand": "Café Izote",
+      "headline": "Café de altura, tostado esta semana",
+      "button": "Pedir ahora",
+      "products": ["Molido", "En grano", "Regalo"]
+    },
+    "api": {
+      "send": "Enviar un pedido",
+      "again": "Enviar otro pedido",
+      "steps": [
+        "El cliente compra en tu sitio",
+        "La API valida el pedido",
+        "Se guarda en tu base de datos",
+        "Tú recibes el aviso"
+      ]
+    },
+    "improve": {
+      "before": "Antes",
+      "after": "Después",
+      "slider": "Comparar antes y después",
+      "customers": "Clientes",
+      "search": "Buscar cliente",
+      "active": "Activo"
+    }
   },
   "About": {
     "title": "Sobre mí",
     "one": "Soy ingeniero de sistemas y trabajo en desarrollo web desde 2014. He creado sistemas para una universidad, una empresa de servicios y una institución pública, tanto en la interfaz como en el servidor y la base de datos.",
     "two": "Soy autodidacta: si un proyecto pide algo que todavía no domino, lo aprendo. Fuera del código juego videojuegos, veo series con mi esposa y practico artes marciales.",
     "cv": "Ver mi currículum",
-    "photo": "Anibal Rivera con una taza de café"
+    "photo": "Anibal Rivera con una taza de café",
+    "frontend": "Interfaz",
+    "backend": "Servidor",
+    "data": "Datos",
+    "cloud": "Nube y herramientas",
+    "stack": "Las herramientas con las que construyo"
   },
   "Experience": {
     "title": "Experiencia",
@@ -139,8 +193,8 @@
     ]
   },
   "Contact": {
-    "title": "Cuéntame qué necesitas",
-    "text": "Describe tu proyecto en unas líneas. Te respondo directamente a tu correo.",
+    "title": "¿Construimos el tuyo?",
+    "text": "Cuéntame qué necesitas en unas líneas. Te respondo directamente a tu correo.",
     "direct": "O escríbeme directo",
     "fullName": "Nombre",
     "email": "Correo electrónico",
@@ -153,7 +207,12 @@
       "required": "Completa este campo",
       "email": "Escribe un correo válido, como nombre@correo.com",
       "tooLong": "El texto es demasiado largo"
-    }
+    },
+    "steps": [
+      "Me escribes qué necesitas",
+      "Te hago preguntas y te envío una propuesta",
+      "Construyo por etapas y vas viendo los avances"
+    ]
   },
   "Cv": {
     "home": "Volver al sitio",
