@@ -15,7 +15,7 @@ export function About() {
           <div className="relative mx-auto w-full max-w-[20rem] pb-4 pr-4">
             <div className="absolute inset-0 left-4 top-4 rounded-full border-[5px] border-aqua" />
             <Image
-              src="/img/profile2.png"
+              src="/img/anibal-cafe.webp"
               alt={t("photo")}
               width={433}
               height={577}

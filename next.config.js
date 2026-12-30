@@ -6,8 +6,9 @@ const nextConfig = {
     includePaths: [path.join(__dirname, "src/styles")]
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    domains: ["wedding.innovacoresv.com"]
+    // El optimizador de Next 13 tiene fallos criticos sin parche en esta version.
+    // Las imagenes ya estan comprimidas; reactivar solo tras migrar a Next 16.
+    unoptimized: true
   }
 };
 

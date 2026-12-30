@@ -50,7 +50,7 @@ export function Resume() {
             </ul>
           </div>
           <Image
-            src="/img/profile.png"
+            src="/img/anibal-cv.webp"
             alt=""
             width={96}
             height={96}
