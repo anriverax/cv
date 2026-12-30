@@ -2,9 +2,10 @@ import "./globals.scss";
 import type { Metadata } from "next";
 import { Caveat, Figtree, Outfit } from "next/font/google";
 import { notFound } from "next/navigation";
-import { AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
-import { Analytics } from "@vercel/analytics/react";
-import { getMessages, locales } from "@/lib/messages";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Analytics } from "@vercel/analytics/next";
+import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 
 const display = Outfit({ subsets: ["latin"], variable: "--font-display" });
@@ -12,17 +13,19 @@ const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 const hand = Caveat({ subsets: ["latin"], weight: "700", preload: false, variable: "--font-hand" });
 
 interface Params {
-  params: { locate: string };
+  params: Promise<{ locale: string }>;
 }
 
 export function generateStaticParams() {
-  return locales.map((locate) => ({ locate }));
+  return routing.locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const messages = await getMessages(params.locate);
-  if (!messages) return {};
-  const { title, description } = messages.Meta;
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Meta" });
+  const title = t("title");
+  const description = t("description");
 
   return {
     metadataBase: new URL(siteUrl),
@@ -33,26 +36,22 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title,
       description,
       type: "website",
-      locale: params.locate,
-      images: [{ url: `/img/og-${params.locate}.png`, width: 1200, height: 630 }]
+      locale,
+      images: [{ url: `/img/og-${locale}.png`, width: 1200, height: 630 }]
     },
     twitter: { card: "summary_large_image" }
   };
 }
 
 export default async function RootLayout({ children, params }: Params & { children: React.ReactNode }) {
-  const messages = await getMessages(params.locate);
-  if (!messages) notFound();
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
 
   return (
-    <html lang={params.locate}>
+    <html lang={locale} data-scroll-behavior="smooth">
       <body className={`${display.variable} ${body.variable} ${hand.variable}`}>
-        <NextIntlClientProvider
-          locale={params.locate}
-          messages={messages as unknown as AbstractIntlMessages}
-        >
-          {children}
-        </NextIntlClientProvider>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
         <Analytics />
       </body>
     </html>

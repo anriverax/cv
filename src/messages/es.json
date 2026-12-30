@@ -136,6 +136,29 @@
     "education": "Educación",
     "work": [
       {
+        "title": "Especialista en Información",
+        "place": "OEI El Salvador",
+        "years": "Feb 2025 - Actualidad",
+        "description": []
+      },
+      {
+        "title": "Webmaster",
+        "place": "AB POS SV",
+        "years": "Oct 2024 - Feb 2025",
+        "description": [
+          "Desarrollo de interfaces interactivas con HTML, CSS, JavaScript, React, Next.js y Tailwind CSS"
+        ]
+      },
+      {
+        "title": "Desarrollador Full Stack",
+        "place": "Profesional independiente, en remoto",
+        "years": "Dic 2023 - Feb 2025",
+        "description": [
+          "Desarrollo de interfaces con HTML, CSS, JavaScript y React/Next.js",
+          "Manejo de estado con Zustand"
+        ]
+      },
+      {
         "title": "Frontend Developer (React)",
         "place": "CityLab",
         "years": "Jul 2023 - Sep 2023",
@@ -209,9 +232,10 @@
       "tooLong": "El texto es demasiado largo"
     },
     "steps": [
-      "Me escribes qué necesitas",
-      "Te hago preguntas y te envío una propuesta",
-      "Construyo por etapas y vas viendo los avances"
+      "Me escribes",
+      "Te pido la información que necesito para entender tu proyecto",
+      "Te envío una propuesta",
+      "Si la apruebas, construyo por etapas"
     ]
   },
   "Cv": {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
@@ -11,7 +12,9 @@ export const metadata: Metadata = {
   alternates: { languages: { en: "/", es: "/es" } }
 };
 
-export default function Home() {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
+
   return (
     <>
       <Header />

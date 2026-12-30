@@ -45,8 +45,7 @@ export function Contact() {
     { label: "WhatsApp", text: profile.phone, href: whatsappUrl(hero("whatsappText")) },
     { label: "Email", text: profile.email, href: `mailto:${profile.email}` },
     { label: "LinkedIn", text: "Anibal Antonio Rivera", href: profile.linkedin },
-    { label: "GitHub", text: "anriverax", href: profile.github },
-    { label: "Messenger", text: "anibal.rivera.3511", href: profile.messenger }
+    { label: "GitHub", text: "anriverax", href: profile.github }
   ];
 
   return (

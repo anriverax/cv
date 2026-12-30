@@ -1,5 +1,3 @@
-"use client";
-
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/Icon";
 import { whatsappUrl } from "@/data/profile";

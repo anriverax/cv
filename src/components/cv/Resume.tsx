@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { profile, technologies } from "@/data/profile";
+import { siteUrl } from "@/lib/site";
 import type { Job, Study } from "@/types/content";
 
 const heading = "mb-3 border-b border-cobalt/30 pb-1 text-lg font-semibold print:mb-2 print:text-base";
@@ -44,6 +45,9 @@ export function Resume() {
               <li>
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </li>
+              <li>
+                <a href={siteUrl}>{siteUrl.replace("https://", "")}</a>
+              </li>
               <li className="break-all">
                 <a href={profile.linkedin}>{profile.linkedin.replace("https://www.", "")}</a>
               </li>
@@ -54,7 +58,7 @@ export function Resume() {
             alt=""
             width={96}
             height={96}
-            priority
+            preload
             className="hidden h-24 w-24 shrink-0 rounded-full bg-sky object-cover sm:block print:block"
           />
         </header>
@@ -74,11 +78,13 @@ export function Resume() {
                   <p className="tabular-nums">{job.years}</p>
                 </div>
                 <p>{job.place}</p>
-                <ul className="mt-1 list-disc pl-5">
-                  {job.description.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
+                {job.description.length > 0 && (
+                  <ul className="mt-1 list-disc pl-5">
+                    {job.description.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ol>

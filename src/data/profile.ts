@@ -4,8 +4,7 @@ export const profile = {
   phone: "+503 6076 8296",
   whatsapp: "50360768296",
   github: "https://github.com/anriverax",
-  linkedin: "https://www.linkedin.com/in/anibal-antonio-rivera-480597164",
-  messenger: "https://m.me/anibal.rivera.3511"
+  linkedin: "https://www.linkedin.com/in/anibal-antonio-rivera-480597164"
 };
 
 export const whatsappUrl = (text: string) =>

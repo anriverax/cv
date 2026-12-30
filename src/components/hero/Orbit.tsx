@@ -106,7 +106,7 @@ export function Orbit({ alt }: { alt: string }) {
           alt={alt}
           width={880}
           height={824}
-          priority
+          preload
           sizes="(min-width: 1024px) 560px, 320px"
           className="absolute max-w-none"
           style={{
@@ -121,7 +121,7 @@ export function Orbit({ alt }: { alt: string }) {
         src="/img/orbit.webp"
         alt=""
         fill
-        priority
+        preload
         sizes="(min-width: 1024px) 640px, 360px"
         className={cx("transition-opacity duration-500", live ? "opacity-0" : "opacity-100")}
       />
