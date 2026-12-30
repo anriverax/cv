@@ -1,62 +1,59 @@
 import "./globals.scss";
-import "aos/dist/aos.css";
-import { Inter } from "next/font/google";
-import { NextIntlClientProvider } from "next-intl";
+import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
+import { notFound } from "next/navigation";
+import { AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
 import { Analytics } from "@vercel/analytics/react";
+import { getMessages, locales } from "@/lib/messages";
 
-const inter = Inter({ subsets: ["latin"] });
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
-export const metadata = {
-  title: "Anibal Rivera - Website Portfolio",
-  description: "Website to show my projects and information about me.",
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/img/preview.png",
-    apple: [
-      { url: "/img/preview.png" },
-      { url: "/img/preview.png", sizes: "180x180", type: "image/png" }
-    ],
-    other: [
-      {
-        rel: "apple-touch-icon-precomposed",
-        url: "/img/preview.png"
-      }
-    ]
-  }
-};
-
-interface ParamsProps {
-  locate: string;
+interface Params {
+  params: { locate: string };
 }
-interface RootLayoutProps {
-  children: React.ReactNode;
-  params: ParamsProps;
-}
-/* eslint-disable */
 
-async function getMessages(locale: string) {
-  try {
-    return (await import(`../../messages/${locale}.json`)).default;
-  } catch (error) {
-    console.log(error);
-  }
-}
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000");
 
 export function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "es" }];
+  return locales.map((locate) => ({ locate }));
 }
 
-export default async function RootLayout({ children, params }: RootLayoutProps) {
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const messages = await getMessages(params.locate);
+  if (!messages) return {};
+  const { title, description } = messages.Meta;
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      locale: params.locate,
+      images: [{ url: `/img/og-${params.locate}.png`, width: 1200, height: 630 }]
+    },
+    twitter: { card: "summary_large_image" }
+  };
+}
+
+export default async function RootLayout({ children, params }: Params & { children: React.ReactNode }) {
+  const messages = await getMessages(params.locate);
+  if (!messages) notFound();
 
   return (
-    <html lang={params.locate} className="scroll-smooth">
-      <body className={`text-[#20396f] ${inter.className}`}>
-        {messages && (
-          <NextIntlClientProvider locale={params.locate} messages={messages}>
-            {children}
-          </NextIntlClientProvider>
-        )}
+    <html lang={params.locate}>
+      <body className={archivo.variable}>
+        <NextIntlClientProvider
+          locale={params.locate}
+          messages={messages as unknown as AbstractIntlMessages}
+        >
+          {children}
+        </NextIntlClientProvider>
         <Analytics />
       </body>
     </html>

@@ -6,7 +6,7 @@ const nextConfig = {
     includePaths: [path.join(__dirname, "src/styles")]
   },
   images: {
-    domains: ["flowbite.com", "wedding.innovacoresv.com"]
+    domains: ["wedding.innovacoresv.com"]
   }
 };
 

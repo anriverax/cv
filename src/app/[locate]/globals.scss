@@ -5,135 +5,79 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  print-color-adjust: exact;
-  -webkit-print-color-adjust: exact;
-  -webkit-tap-highlight-color: transparent;
-}
-
-* {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: theme("colors.night");
 }
 
 body {
-  width: 100%;
-  height: 100%;
   margin: 0;
-  padding: 0;
-  scrollbar-width: thin;
-  scrollbar-color: #999 #fff;
-  &:-webkit-scrollbar-track {
+  overflow-x: clip;
+  font-family: theme("fontFamily.sans");
+  color: theme("colors.night");
+}
+
+h1,
+h2 {
+  font-stretch: 118%;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .band {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .heading {
+    @apply text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-full px-6 font-semibold transition-colors duration-200;
+  }
+
+  .link {
+    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+}
+
+/* Mientras carga la escena, o cuando no se carga, la imagen fija flota suavemente. */
+.stack-poster {
+  animation: float 7s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 14mm;
+  }
+
+  html {
     background: #fff;
-  }
-  &::-webkit-scrollbar {
-    width: 11px;
-  }
-  &::-webkit-scrollbar-thumb {
-    background-color: #999;
-    border-radius: 6px;
-    border: 3px solid #fff;
-  }
-}
-
-textarea {
-  resize: none;
-  &:-webkit-scrollbar-track {
-    background: #fff;
-  }
-  &::-webkit-scrollbar {
-    width: 11px;
-  }
-  &::-webkit-scrollbar-thumb {
-    background-color: #999;
-    border-radius: 6px;
-    border: 3px solid #fff;
-  }
-}
-
-.is-active {
-  font-weight: bold;
-  &::after {
-    position: absolute;
-    content: "";
-    width: 100%;
-    height: 0.25rem;
-    left: 0;
-    top: 1.75rem;
-    background-color: #fed813;
-  }
-}
-.title {
-  &::after {
-    background-color: #ee7439;
-    content: "";
-    position: absolute;
-    top: -10px;
-    left: -15px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-
-    z-index: -1;
-    opacity: 0.5;
-  }
-}
-
-blockquote p {
-  font-style: italic;
-  &::first-letter {
-    font-size: 24px;
-  }
-}
-
-blockquote p::before,
-blockquote p::after {
-  content: "“";
-  font-family: Georgia;
-  font-size: 4rem;
-  margin: -2rem 0 0 -2rem;
-  position: absolute;
-  opacity: 0.5;
-}
-
-blockquote p::after {
-  content: "”";
-  margin: -1rem -4rem 0 0;
-}
-
-swiper-container {
-  width: 100%;
-  height: 100%;
-}
-
-swiper-slide {
-  display: flex;
-  margin: auto;
-  justify-content: center;
-  align-items: center;
-}
-
-/* styles/Page.module.css */
-
-.page {
-  margin: auto; /* centers element within parent container */
-  background: white; /* ofcourse we want our pdf background to be white */
-  /*    for child elements that need absolute positioning */
-  position: relative;
-  /* below is the width/height for an A4 sized sheet. For other standards lookup
-     the dimensios and apply those.*/
-  width: 216mm;
-  height: 279mm;
-  color: black;
-  padding: 2.5rem 5rem;
-  /* optional: Add drop shadow for floating paper effect. */
-  filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04)) drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
-}
-
-.animationWidth {
-  animation: 3s ease-in-out 250ms frameWidth;
-}
-
-@keyframes frameWidth {
-  0% {
-    width: 0%;
   }
 }

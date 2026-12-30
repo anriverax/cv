@@ -1,127 +1,169 @@
 {
-  "Index": {
-    "title": "Hello world!"
+  "Meta": {
+    "title": "Anibal Rivera | Freelance full stack developer",
+    "description": "Custom web systems, websites and APIs for businesses. Freelance full stack developer in El Salvador, building for the web since 2014.",
+    "cvTitle": "Resume - Anibal Rivera"
   },
-  "LocaleSwitcher": {
-    "label": "Change language",
-    "locale": "{locale, select, es {Spanish} en {English} other {Unknown}}"
-  },
-  "NavBar": {
-    "home": "Home",
+  "Nav": {
+    "label": "Main",
+    "skip": "Skip to content",
+    "projects": "Projects",
+    "services": "Services",
     "about": "About",
-    "skills": "Skills",
-    "portfolio": "Portfolio",
-    "timeline": "Timeline",
-    "contact": "Contact"
+    "experience": "Experience",
+    "contact": "Contact",
+    "menu": "Menu",
+    "language": "Español"
   },
-  "Wrapper": {
-    "greeting": "Hi",
-    "Im": "I'm",
-    "contact": "Contact"
+  "Hero": {
+    "title": "Custom web systems, from the database to the screen",
+    "text": "I'm Anibal Rivera, a freelance full stack developer in El Salvador. I build websites, admin systems and APIs for businesses, and you deal directly with me.",
+    "cta": "Tell me about your project",
+    "whatsapp": "Message me on WhatsApp",
+    "whatsappText": "Hi Anibal, I saw your website and I'd like to talk about a project.",
+    "ui": "Interface",
+    "api": "API",
+    "data": "Data"
+  },
+  "Projects": {
+    "title": "Projects",
+    "example": "Example",
+    "visit": "Visit the site",
+    "items": {
+      "wedding": {
+        "title": "Gabriela and Anibal's wedding",
+        "description": "A site to RSVP to the wedding and tell the couple's story."
+      },
+      "exampleBooking": {
+        "title": "Booking for a clinic",
+        "description": "Patients pick a date and time online, and the front desk sees the day's schedule on one screen."
+      },
+      "exampleInventory": {
+        "title": "Inventory for a shop",
+        "description": "Stock and sales tracking, with alerts when a product is about to run out."
+      }
+    }
+  },
+  "Services": {
+    "title": "What I can do for your business",
+    "items": [
+      {
+        "title": "Admin systems",
+        "description": "Internal dashboards to manage your data, users and processes without relying on spreadsheets."
+      },
+      {
+        "title": "Websites",
+        "description": "Fast sites that adapt to phones and are ready for Google to find."
+      },
+      {
+        "title": "APIs and integrations",
+        "description": "Services that connect your site, your app and your databases."
+      },
+      {
+        "title": "Improving existing systems",
+        "description": "I refactor and extend applications you already use, without starting from scratch."
+      }
+    ],
+    "stack": "Technologies I work with",
+    "frontend": "Interface",
+    "backend": "Server",
+    "data": "Data",
+    "cloud": "Cloud and tools"
   },
   "About": {
-    "pdf": "View my resume",
-    "title": "About",
-    "zero": "I am a Systems Engineer with",
-    "one": "My name is Anibal Rivera. I am a Systems Engineer with",
-    "two": "years of experience as a Full Stack Developer with rock-solid experience in building web applications. I've worked in various areas as a front-end developer, back-end developer, database, and cloud services. I possess the unique ability to tackle intricate technical challenges while crafting websites that exude sleekness and visual allure.",
-    "three": "I am very passionate and dedicated to my work, which makes me organized and get things done in the shortest amount of time requested.",
-    "four": "When I'm not programming, I'm usually playing video games, watching movies or series with my wife, or practicing martial arts.",
-    "five": "I'm open to Job opportunities where I can contribute, learn and grow. If you have a good opportunity that matches my skills and experience, don't hesitate to contact me.",
-    "six": "My main quality is being self-taught. In my dictionary there are no negative words like: I don't know and I can't. If at the moment I do not have the necessary knowledge, I reinforce them to achieve the desired objectives.",
-    "language": "Languages",
-    "spanish": "Spanish (Native), English (A2 level)"
+    "title": "About me",
+    "one": "I'm a systems engineer and have worked in web development since 2014. I've built systems for a university, a services company and a public institution, across the interface, the server and the database.",
+    "two": "I'm self-taught by habit: if a project needs something I haven't mastered yet, I learn it. Away from code I play video games, watch series with my wife and practice martial arts.",
+    "cv": "View my resume",
+    "photo": "Anibal Rivera holding a coffee cup"
   },
-  "Skill": {
-    "title": "Skills",
-    "description": "What I can do?",
-    "frontend": "Create client-side applications with modern features, applying good programming practices and SEO optimization. Making use of modern technologies such as React (NextJS) and TailwindCSS.",
-    "backend": "Build scalable and maintainable server applications using cutting-edge technologies such as Nodejs (Nest.js), Docker, and MongoDB, or PostgreSQL."
-  },
-  "Portfolio": {
-    "title": "Portfolio",
-    "description": "Some Of My Projects",
-    "project": {
-      "wedding": {
-        "title": "Wedding - Gabriela and Anibal",
-        "description": "Page to RSVP to the wedding and show a little history of the couple."
-      }
-    }
-  },
-  "Timeline": {
-    "title": "Timeline",
-    "title2": "Experiencie",
-    "title3": "Education",
-    "education": {
-      "one": {
-        "title": "Computer Systems Engineering",
-        "place": "Catholic University of El Salvador"
-      },
-      "two": {
-        "title": "Accounting Technique",
-        "place": "Walter T. Deninger National Institute"
-      },
-      "three": {
-        "title": "Elementary school and middle school",
-        "place": "Presbitero Marino Braspenning college"
-      }
-    },
-    "work": {
-      "one": {
+  "Experience": {
+    "title": "Experience",
+    "education": "Education",
+    "work": [
+      {
         "title": "Frontend Developer (React)",
         "place": "CityLab",
-        "description": {
-          "one": "Creation of an administrative system for anda (National Administration of Aqueducts and Sewers ANDA)"
-        },
-        "years": "Jul 2023 - Sep 2023"
+        "years": "Jul 2023 - Sep 2023",
+        "description": [
+          "Creation of an administrative system for ANDA (National Administration of Aqueducts and Sewers)"
+        ]
       },
-      "two": {
+      {
         "title": "Full Stack Developer",
         "place": "Focus Services – ITO",
-        "description": {
-          "one": "Creating a B2B admin application using Nextjs, TypeScript, TailwindCSS and NodeJS",
-          "two": "Creating an API to serve data with NodeJS",
-          "three": "Support and refactoring of other applications' code and creation of new functions with ReactJS, TypeScript and Sass"
-        },
-        "years": "Aug 2021 - Jun 2023"
+        "years": "Aug 2021 - Jun 2023",
+        "description": [
+          "Creating a B2B admin application using Next.js, TypeScript, TailwindCSS and Node.js",
+          "Creating an API to serve data with Node.js",
+          "Support and refactoring of other applications' code and creation of new functions with ReactJS, TypeScript and Sass"
+        ]
       },
-      "three": {
+      {
         "title": "Programmer Analyst",
         "place": "Francisco Gavidia University",
-        "description": {
-          "one": "Creating an administrative application for a yearbook using Jquery, Bootstrap and C# with .NetCore",
-          "two": "Develop and maintain a mobile application for academic registration using the IONIC framework",
-          "three": "Provide support to the different areas of the Academic Registry of the Francisco Gavidia University in their different types of procedures and processes.",
-          "four": "Refactoring the code of other applications and building new functionality using Jquery and C# with asp.net"
-        },
-        "years": "Jul 2015 - Apr 2021"
+        "years": "Jul 2015 - Apr 2021",
+        "description": [
+          "Creating an administrative application for a yearbook using jQuery, Bootstrap and C# with .NET Core",
+          "Develop and maintain a mobile application for academic registration using the Ionic framework",
+          "Provide support to the different areas of the Academic Registry of the Francisco Gavidia University in their different types of procedures and processes.",
+          "Refactoring the code of other applications and building new functionality using jQuery and C# with asp.net"
+        ]
       },
-      "four": {
+      {
         "title": "Collaborator of the Information and Communication Technologies (ICT) Advisor – Internships",
         "place": "Catholic University of El Salvador – Ilobasco Regional Center – CDMYPE",
-        "description": {
-          "one": "Provide advice and support to micro and small businesses on information technologies that can be implemented in business.",
-          "two": "Develop and maintain a car rental website using Jquery, Bootstrap and Php with Laravel"
-        },
-        "years": "Mar 2014 - Aug 2014"
+        "years": "Mar 2014 - Aug 2014",
+        "description": [
+          "Provide advice and support to micro and small businesses on information technologies that can be implemented in business.",
+          "Develop and maintain a car rental website using jQuery, Bootstrap and PHP with Laravel"
+        ]
       }
-    }
+    ],
+    "studies": [
+      {
+        "title": "Computer Systems Engineering",
+        "place": "Catholic University of El Salvador",
+        "years": "2009 - 2013"
+      },
+      {
+        "title": "Accounting Technique",
+        "place": "Walter T. Deninger National Institute",
+        "years": "2005 - 2007"
+      },
+      {
+        "title": "Elementary school and middle school",
+        "place": "Presbítero Marino Braspenning college",
+        "years": "1996 - 2004"
+      }
+    ]
   },
   "Contact": {
-    "title": "Contact Me",
-    "description": "Get in touch",
-    "talkToMe": "Talk to me",
-    "form": {
-      "title": "Write me your project",
-      "fullName": "FullName",
-      "subject": "Subject",
-      "email": "Email",
-      "project": "Your Project",
-      "btn": "Submit"
+    "title": "Tell me what you need",
+    "text": "Describe your project in a few lines. I'll reply straight to your email.",
+    "direct": "Or message me directly",
+    "fullName": "Name",
+    "email": "Email",
+    "project": "What do you want to build?",
+    "send": "Send message",
+    "sending": "Sending...",
+    "success": "Message sent. I'll reply to your email.",
+    "error": "The message could not be sent. Your text is still here: try again or message me on WhatsApp.",
+    "errors": {
+      "required": "Fill in this field",
+      "email": "Enter a valid email, like name@email.com",
+      "tooLong": "The text is too long"
     }
   },
   "Cv": {
-    "home": "Home",
-    "print": "Print"
+    "home": "Back to the site",
+    "print": "Save as PDF",
+    "role": "Full Stack Developer",
+    "location": "San Salvador, El Salvador",
+    "profile": "Profile",
+    "summary": "Systems engineer with full stack web development experience since 2014. I have worked on interfaces, servers, databases and cloud services, building and maintaining admin systems, websites and APIs.",
+    "skills": "Technologies",
+    "languages": "Languages",
+    "languagesText": "Spanish (native), English (A2 level)"
   }
 }
