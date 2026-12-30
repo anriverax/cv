@@ -121,14 +121,14 @@
   },
   "About": {
     "title": "Sobre mí",
-    "one": "Soy ingeniero de sistemas y trabajo en desarrollo web desde 2014. He creado sistemas para una universidad, una empresa de servicios y una institución pública, tanto en la interfaz como en el servidor y la base de datos.",
+    "one": "Soy ingeniero de sistemas y trabajo en desarrollo web desde 2014. He trabajado en sistemas para una universidad, una empresa de servicios y una institución pública. Hoy también tengo a cargo el área de informática de OEI El Salvador, incluida la base de datos de uno de sus sistemas.",
     "two": "Soy autodidacta: si un proyecto pide algo que todavía no domino, lo aprendo. Fuera del código juego videojuegos, veo series con mi esposa y practico artes marciales.",
     "cv": "Ver mi currículum",
     "photo": "Anibal Rivera con una taza de café",
     "frontend": "Interfaz",
     "backend": "Servidor",
     "data": "Datos",
-    "cloud": "Nube y herramientas",
+    "cloud": "Servidores en la nube y herramientas",
     "stack": "Las herramientas con las que construyo"
   },
   "Experience": {
@@ -140,9 +140,11 @@
         "place": "OEI El Salvador",
         "years": "Feb 2025 - Actualidad",
         "description": [
-          "Único responsable del área de informática de la oficina en El Salvador, tanto en la parte técnica como en la administrativa",
-          "Administración de la base de datos del sistema de primera infancia",
-          "Gestión de los procesos técnicos y administrativos del área"
+          "Encargado del área de informática de la oficina en El Salvador, en lo técnico y lo administrativo",
+          "Administración de la base de datos PostgreSQL del sistema de primera infancia, con respaldos y control de accesos",
+          "Creación de reportes y consultas de datos para la toma de decisiones",
+          "Soporte técnico a los usuarios de la oficina",
+          "Gestión de equipos, redes, licencias y compras de tecnología"
         ]
       },
       {
@@ -161,26 +163,28 @@
         "place": "Profesional independiente, en remoto",
         "years": "Dic 2023 - Feb 2025",
         "description": [
-          "Desarrollo de interfaces con HTML, CSS, JavaScript y React/Next.js",
-          "Manejo de estado con Zustand"
+          "Desarrollo de aplicaciones web con React, Next.js, JavaScript, HTML y CSS",
+          "Manejo del estado de las aplicaciones con Zustand",
+          "Administración de bases de datos",
+          "Despliegue y administración de servidores en la nube"
         ]
       },
       {
-        "title": "Frontend Developer (React)",
+        "title": "Desarrollador Frontend (React)",
         "place": "CityLab",
         "years": "Jul 2023 - Sep 2023",
         "description": [
-          "Creación de un sistema administrativo para ANDA (Administración Nacional de Acueductos y Alcantarillados)"
+          "Creación de interfaces para el sistema administrativo de ANDA (Administración Nacional de Acueductos y Alcantarillados)"
         ]
       },
       {
-        "title": "Full Stack Developer",
+        "title": "Desarrollador Full Stack",
         "place": "Focus Services – ITO",
         "years": "Ago 2021 - Jun 2023",
         "description": [
-          "Creación y refactorización de una aplicación administrativa B2B usando Next.js, TypeScript, TailwindCSS y Node.js",
+          "Creación y refactorización de una aplicación administrativa B2B con Next.js, TypeScript, Tailwind CSS y Node.js",
           "Creación de una API para servir datos con Node.js",
-          "Soporte y refactorización de otras aplicaciones y creación de nuevas funciones con ReactJS, TypeScript y Sass"
+          "Soporte y refactorización de otras aplicaciones, y creación de nuevas funciones con React, TypeScript y Sass"
         ]
       },
       {
@@ -188,19 +192,19 @@
         "place": "Universidad Francisco Gavidia",
         "years": "Jul 2015 - Abr 2021",
         "description": [
-          "Creación de una aplicación administrativa para un anuario usando jQuery, Bootstrap y C# con .NET Core",
-          "Desarrollar y refactorizar una aplicación móvil para registro académico con Ionic",
-          "Brindar apoyo a las diferentes áreas del Registro Académico de la Universidad Francisco Gavidia en sus diferentes tipos de trámites y procesos.",
-          "Refactorización de otras aplicaciones y nuevas funcionalidades con jQuery y C# con ASP.NET"
+          "Creación de una aplicación administrativa para un anuario con jQuery, Bootstrap y C# con .NET Core",
+          "Desarrollo y refactorización de una aplicación móvil para el registro académico con Ionic",
+          "Refactorización de otras aplicaciones y nuevas funcionalidades con jQuery y C# con ASP.NET",
+          "Apoyo a las áreas del Registro Académico en sus trámites y procesos"
         ]
       },
       {
-        "title": "Colaborador del Asesor de Tecnologías de la Información y la Comunicación (TIC) – Prácticas",
+        "title": "Colaborador del Asesor de Tecnologías de la Información y la Comunicación (TIC), prácticas",
         "place": "Universidad Católica de El Salvador – Centro Regional Ilobasco – CDMYPE",
         "years": "Mar 2014 - Ago 2014",
         "description": [
-          "Brindar asesoría a las micro y pequeñas empresas sobre las TIC que se pueden implementar en los negocios.",
-          "Creación de un sitio web para alquiler de autos usando jQuery, Bootstrap y PHP con Laravel"
+          "Asesoría a micro y pequeñas empresas sobre las tecnologías que pueden implementar en su negocio",
+          "Creación de un sitio web para alquiler de autos con jQuery, Bootstrap y PHP con Laravel"
         ]
       }
     ],
@@ -251,7 +255,7 @@
     "role": "Desarrollador Full Stack",
     "location": "San Salvador, El Salvador",
     "profile": "Perfil",
-    "summary": "Ingeniero de sistemas con experiencia en desarrollo web full stack desde 2014. He trabajado en interfaces, servidores, bases de datos y servicios en la nube, creando y manteniendo sistemas administrativos, sitios web y APIs.",
+    "summary": "Ingeniero de sistemas con experiencia en desarrollo web full stack desde 2014. He trabajado en interfaces, APIs, bases de datos y servidores en la nube, creando y manteniendo sistemas administrativos y sitios web.",
     "skills": "Tecnologías",
     "languages": "Idiomas",
     "languagesText": "Español (nativo), inglés (nivel A2)"

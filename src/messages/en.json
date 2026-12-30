@@ -121,14 +121,14 @@
   },
   "About": {
     "title": "About me",
-    "one": "I'm a systems engineer and have worked in web development since 2014. I've built systems for a university, a services company and a public institution, across the interface, the server and the database.",
+    "one": "I'm a systems engineer and have worked in web development since 2014. I've worked on systems for a university, a services company and a public institution. Today I'm also in charge of the IT department at OEI El Salvador, including the database of one of its systems.",
     "two": "I'm self-taught by habit: if a project needs something I haven't mastered yet, I learn it. Away from code I play video games, watch series with my wife and practice martial arts.",
     "cv": "View my resume",
     "photo": "Anibal Rivera holding a coffee cup",
     "frontend": "Interface",
     "backend": "Server",
     "data": "Data",
-    "cloud": "Cloud and tools",
+    "cloud": "Cloud servers and tools",
     "stack": "The tools I build with"
   },
   "Experience": {
@@ -140,9 +140,11 @@
         "place": "OEI El Salvador",
         "years": "Feb 2025 - Present",
         "description": [
-          "Sole person in charge of IT for the El Salvador office, covering both technical and administrative work",
-          "Administration of the database for the early childhood system",
-          "Management of the area's technical and administrative processes"
+          "In charge of the IT department of the El Salvador office, covering technical and administrative work",
+          "Administration of the PostgreSQL database for the early childhood system, including backups and access control",
+          "Data reports and queries that support decision-making",
+          "Technical support for the office's users",
+          "Management of equipment, networks, licenses and technology purchases"
         ]
       },
       {
@@ -161,8 +163,10 @@
         "place": "Freelance, remote",
         "years": "Dec 2023 - Feb 2025",
         "description": [
-          "Development of interfaces with HTML, CSS, JavaScript and React/Next.js",
-          "State management with Zustand"
+          "Development of web applications with React, Next.js, JavaScript, HTML and CSS",
+          "Application state management with Zustand",
+          "Database administration",
+          "Deployment and administration of cloud servers"
         ]
       },
       {
@@ -170,7 +174,7 @@
         "place": "CityLab",
         "years": "Jul 2023 - Sep 2023",
         "description": [
-          "Creation of an administrative system for ANDA (National Administration of Aqueducts and Sewers)"
+          "Development of interfaces for the admin system of ANDA (National Administration of Aqueducts and Sewers)"
         ]
       },
       {
@@ -178,9 +182,9 @@
         "place": "Focus Services – ITO",
         "years": "Aug 2021 - Jun 2023",
         "description": [
-          "Creating a B2B admin application using Next.js, TypeScript, TailwindCSS and Node.js",
-          "Creating an API to serve data with Node.js",
-          "Support and refactoring of other applications' code and creation of new functions with ReactJS, TypeScript and Sass"
+          "Development and refactoring of a B2B admin application with Next.js, TypeScript, Tailwind CSS and Node.js",
+          "Development of an API to serve data with Node.js",
+          "Support and refactoring of other applications, and new features with React, TypeScript and Sass"
         ]
       },
       {
@@ -188,19 +192,19 @@
         "place": "Francisco Gavidia University",
         "years": "Jul 2015 - Apr 2021",
         "description": [
-          "Creating an administrative application for a yearbook using jQuery, Bootstrap and C# with .NET Core",
-          "Develop and maintain a mobile application for academic registration using the Ionic framework",
-          "Provide support to the different areas of the Academic Registry of the Francisco Gavidia University in their different types of procedures and processes.",
-          "Refactoring the code of other applications and building new functionality using jQuery and C# with asp.net"
+          "Development of an admin application for a yearbook with jQuery, Bootstrap and C# with .NET Core",
+          "Development and refactoring of a mobile application for academic registration with Ionic",
+          "Refactoring of other applications and new features with jQuery and C# with ASP.NET",
+          "Support for the Academic Registry areas in their procedures and processes"
         ]
       },
       {
-        "title": "Collaborator of the Information and Communication Technologies (ICT) Advisor – Internships",
+        "title": "Assistant to the Information and Communication Technologies (ICT) Advisor, internship",
         "place": "Catholic University of El Salvador – Ilobasco Regional Center – CDMYPE",
         "years": "Mar 2014 - Aug 2014",
         "description": [
-          "Provide advice and support to micro and small businesses on information technologies that can be implemented in business.",
-          "Develop and maintain a car rental website using jQuery, Bootstrap and PHP with Laravel"
+          "Advice to micro and small businesses on the technologies they can implement",
+          "Development of a car rental website with jQuery, Bootstrap and PHP with Laravel"
         ]
       }
     ],
@@ -251,7 +255,7 @@
     "role": "Full Stack Developer",
     "location": "San Salvador, El Salvador",
     "profile": "Profile",
-    "summary": "Systems engineer with full stack web development experience since 2014. I have worked on interfaces, servers, databases and cloud services, building and maintaining admin systems, websites and APIs.",
+    "summary": "Systems engineer with full stack web development experience since 2014. I have worked on interfaces, APIs, databases and cloud servers, building and maintaining admin systems and websites.",
     "skills": "Technologies",
     "languages": "Languages",
     "languagesText": "Spanish (native), English (A2 level)"

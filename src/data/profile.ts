@@ -28,16 +28,19 @@ export const technologies = {
 
 /** Logos en public/img/skills. */
 export const tools = [
-  { name: "React", logo: "react" },
-  { name: "Next.js", logo: "next" },
-  { name: "TypeScript", logo: "ts" },
-  { name: "Tailwind CSS", logo: "tailwind" },
-  { name: "Node.js", logo: "node" },
-  { name: "NestJS", logo: "nestjs" },
-  { name: "C# / .NET", logo: "c" },
-  { name: "Laravel", logo: "laravel" },
-  { name: "PostgreSQL", logo: "postgresql" },
-  { name: "MongoDB", logo: "mongodb" },
-  { name: "Redis", logo: "redis" },
-  { name: "Azure", logo: "azure" }
+  { name: "React", logo: "react.png" },
+  { name: "Next.js", logo: "next.png" },
+  { name: "TypeScript", logo: "ts.png" },
+  { name: "Tailwind CSS", logo: "tailwind.png" },
+  { name: "Node.js", logo: "node.png" },
+  { name: "NestJS", logo: "nestjs.png" },
+  { name: "C# / .NET", logo: "c.png" },
+  { name: "Laravel", logo: "laravel.png" },
+  { name: "PostgreSQL", logo: "postgresql.png" },
+  { name: "MongoDB", logo: "mongodb.png" },
+  { name: "SQL Server", logo: "sql.png" },
+  { name: "Redis", logo: "redis.png" },
+  { name: "AWS", logo: "aws.png" },
+  { name: "Azure", logo: "azure.png" },
+  { name: "Docker", logo: "docker.svg" }
 ];

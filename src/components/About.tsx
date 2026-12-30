@@ -32,14 +32,14 @@ export function About() {
         </div>
 
         <h3 className="mt-20 text-center text-2xl font-bold sm:text-3xl">{t("stack")}</h3>
-        <ul className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6 lg:gap-4">
+        <ul className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:gap-4">
           {tools.map(({ name, logo }) => (
             <li
               key={name}
               className="flex flex-col items-center gap-3 rounded-3xl bg-white px-2 py-5 text-center font-medium"
             >
               <Image
-                src={`/img/skills/${logo}.png`}
+                src={`/img/skills/${logo}`}
                 alt=""
                 width={44}
                 height={44}
