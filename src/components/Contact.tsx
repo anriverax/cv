@@ -57,13 +57,16 @@ export function Contact() {
         <div>
           <h2 className="heading">{t("title")}</h2>
           <p className="mt-5 max-w-[34rem] text-lg leading-relaxed">{t("text")}</p>
-          <ol className="mt-8 space-y-3">
-            {(t.raw("steps") as string[]).map((step, index) => (
-              <li key={step} className="flex items-center gap-4 text-lg font-medium">
+          <ol className="mt-8 space-y-5">
+            {(t.raw("steps") as { title: string; text: string }[]).map((step, index) => (
+              <li key={step.title} className="flex items-center gap-4">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-aqua font-display text-xl font-bold text-ink">
                   {index + 1}
                 </span>
-                {step}
+                <div>
+                  <p className="font-display text-xl font-semibold leading-tight">{step.title}</p>
+                  <p className="mt-0.5 leading-snug">{step.text}</p>
+                </div>
               </li>
             ))}
           </ol>

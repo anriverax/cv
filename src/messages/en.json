@@ -243,10 +243,22 @@
       "tooLong": "The text is too long"
     },
     "steps": [
-      "You write to me",
-      "I ask for the information I need to understand your project",
-      "I send you a proposal",
-      "If you approve it, I build in stages"
+      {
+        "title": "Tell me your idea",
+        "text": "Even if it isn't clear yet."
+      },
+      {
+        "title": "I ask you a few questions",
+        "text": "To understand your business and what you need."
+      },
+      {
+        "title": "You get a clear proposal",
+        "text": "With scope, timeline and price."
+      },
+      {
+        "title": "I build in stages",
+        "text": "And you review each step."
+      }
     ]
   },
   "Cv": {

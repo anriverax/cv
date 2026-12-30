@@ -243,10 +243,22 @@
       "tooLong": "El texto es demasiado largo"
     },
     "steps": [
-      "Me escribes",
-      "Te pido la información que necesito para entender tu proyecto",
-      "Te envío una propuesta",
-      "Si la apruebas, construyo por etapas"
+      {
+        "title": "Cuéntame tu idea",
+        "text": "Aunque todavía no esté clara."
+      },
+      {
+        "title": "Te hago unas preguntas",
+        "text": "Para entender tu negocio y lo que necesitas."
+      },
+      {
+        "title": "Recibes una propuesta clara",
+        "text": "Con alcance, tiempo y precio."
+      },
+      {
+        "title": "Construyo por etapas",
+        "text": "Y revisas cada avance."
+      }
     ]
   },
   "Cv": {
