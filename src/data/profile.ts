@@ -21,7 +21,7 @@ export const technologies = {
     "Material UI",
     "Bootstrap"
   ],
-  backend: ["Node.js", "NestJS", "C# / .NET", "PHP / Laravel"],
+  backend: ["Node.js", "Express.js", "NestJS", "C# / .NET", "PHP / Laravel"],
   data: ["PostgreSQL", "Redis", "MongoDB", "SQL Server"],
   cloud: ["AWS", "Azure", "Docker", "Git"]
 };

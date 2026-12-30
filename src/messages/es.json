@@ -163,9 +163,12 @@
         "place": "Profesional independiente, en remoto",
         "years": "Dic 2023 - Feb 2025",
         "description": [
-          "Desarrollo de aplicaciones web con React, Next.js, JavaScript, HTML y CSS",
-          "Manejo del estado de las aplicaciones con Zustand",
-          "Administración de bases de datos",
+          "Desarrollo de interfaces con React, Next.js, JavaScript, HTML y CSS, y manejo de estado con Zustand",
+          "Creación de APIs con Node.js y Express.js, e integración de servicios externos con Fetch y Axios",
+          "Administración de bases de datos PostgreSQL y Redis",
+          "Seguridad y autenticación con JWT y sesiones",
+          "Optimización con división de código, carga diferida y memorización de componentes",
+          "SEO: buenas prácticas para mejorar la visibilidad y el posicionamiento en buscadores",
           "Despliegue y administración de servidores en la nube"
         ]
       },
@@ -183,7 +186,10 @@
         "years": "Ago 2021 - Jun 2023",
         "description": [
           "Creación y refactorización de una aplicación administrativa B2B con Next.js, TypeScript, Tailwind CSS y Node.js",
-          "Creación de una API para servir datos con Node.js",
+          "Creación de APIs con Node.js y Express.js, e integración de servicios externos con Fetch y Axios",
+          "Gestión de bases de datos PostgreSQL y Redis",
+          "Seguridad y autenticación con JWT y sesiones",
+          "Manejo de estado con Zustand y optimización con división de código, carga diferida y memorización de componentes",
           "Soporte y refactorización de otras aplicaciones, y creación de nuevas funciones con React, TypeScript y Sass"
         ]
       },
