@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
 import { Analytics } from "@vercel/analytics/react";
 import { getMessages, locales } from "@/lib/messages";
+import { siteUrl } from "@/lib/site";
 
 const display = Outfit({ subsets: ["latin"], variable: "--font-display" });
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
@@ -13,10 +14,6 @@ const hand = Caveat({ subsets: ["latin"], weight: "700", preload: false, variabl
 interface Params {
   params: { locate: string };
 }
-
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000");
 
 export function generateStaticParams() {
   return locales.map((locate) => ({ locate }));
